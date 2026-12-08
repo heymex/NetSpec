@@ -3,7 +3,7 @@ module github.com/netspec/netspec
 go 1.26.0
 
 require (
-	github.com/gosnmp/gosnmp v1.38.0
+	github.com/gosnmp/gosnmp v1.47.0
 	github.com/openconfig/gnmi v0.10.0
 	github.com/rs/zerolog v1.31.0
 	golang.org/x/crypto v0.57.0
