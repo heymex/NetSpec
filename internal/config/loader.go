@@ -125,6 +125,11 @@ func LoadConfigDir(dir string) (*Config, error) {
 
 // loadYAML loads a YAML file into a struct
 func loadYAML(path string, out interface{}) error {
+	for _, seg := range strings.Split(filepath.ToSlash(path), "/") {
+		if seg == ".." {
+			return fmt.Errorf("invalid file path")
+		}
+	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return err
