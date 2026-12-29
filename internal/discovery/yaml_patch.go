@@ -309,6 +309,11 @@ func indexSplitDeviceFiles(devicesDir string) (map[string]string, error) {
 		if !strings.HasSuffix(name, ".yaml") && !strings.HasSuffix(name, ".yml") {
 			continue
 		}
+		for _, seg := range strings.Split(filepath.ToSlash(name), "/") {
+			if seg == ".." {
+				return nil, fmt.Errorf("invalid file path")
+			}
+		}
 		path := filepath.Join(devicesDir, name)
 		devs, err := loadSplitFile(path)
 		if err != nil {
